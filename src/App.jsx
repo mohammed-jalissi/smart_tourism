@@ -18,6 +18,7 @@ import {
   Info,
   Link as LinkIcon,
   HelpCircle,
+  Codesandbox,
   BarChart2,
   PieChart as PieChartIcon,
   Briefcase,
@@ -61,7 +62,8 @@ import {
   ComposedChart,
   Scatter,
   RadialBarChart,
-  RadialBar
+  RadialBar,
+  LabelList
 } from 'recharts';
 import './App.css';
 
@@ -110,18 +112,18 @@ const tourismEvolutionData = [
 ];
 
 const nationalityData = [
-  { name: 'France', value: 30, color: '#3B82F6' },
-  { name: 'Espagne', value: 15, color: '#EF4444' },
-  { name: 'Allemagne', value: 8, color: '#F59E0B' },
-  { name: 'Royaume-Uni', value: 7, color: '#8B5CF6' },
-  { name: 'Autres', value: 40, color: '#10B981' },
+  { name: 'France', value: 27.5, color: '#3B82F6' },
+  { name: 'Espagne', value: 17, color: '#EF4444' },
+  { name: 'Allemagne', value: 6, color: '#F59E0B' },
+  { name: 'Royaume-Uni', value: 5.5, color: '#8B5CF6' },
+  { name: 'Autres', value: 44, color: '#10B981' },
 ];
 
 const techPenetrationData = [
-  { name: 'Pénétration Internet', value: 112, color: '#8B5CF6' },
+  { name: 'Pénétration Internet', value: 109, color: '#8B5CF6' },
   { name: 'Parc Internet Mobile', value: 93, color: '#EC4899' },
   { name: 'Bancarisation', value: 55, color: '#10B981' },
-  { name: 'Pénétration Mobile', value: 161, color: '#3B82F6' },
+  { name: 'Pénétration Mobile', value: 158, color: '#3B82F6' },
 ];
 
 // HOTSPOTS (Using map coords)
@@ -135,20 +137,38 @@ const hotspots = [
 
 // INVESTMENT - GLOBAL
 const globalMarketData = [
-  { year: '2023', market: 800 },
-  { year: '2024', market: 950 },
-  { year: '2025', market: 1100 },
-  { year: '2026', market: 1250 },
-  { year: '2028', market: 1500 },
-  { year: '2030', market: 1800 },
+  { year: '2024', market: 0.71 },
+  { year: '2025', market: 0.81 },
+  { year: '2026', market: 0.94 },
+  { year: '2028', market: 1.25 },
+  { year: '2030', market: 1.68 },
+  { year: '2032', market: 2.26 },
 ];
 
+const vcFundingData = [
+  { year: '2023', funding: 5.3, deals: 250 },
+  { year: '2024', funding: 5.8, deals: 210 },
+  { year: '2025', funding: 4.5, deals: 200 }, // Projection Q3 -> FY
+];
+
+const aiAdoptionData = [
+  { name: "Utilisent l'IA", value: 41, fill: '#8B5CF6' },
+  { name: 'Non intéressés', value: 43, fill: '#6B7280' },
+  { name: 'Prévoient adoption', value: 16, fill: '#06B6D4' },
+];
+
+const hotelCapacityData = [
+  { name: '5 Étoiles & Luxe', value: 28, color: '#EF4444' },
+  { name: '4 Étoiles', value: 34, color: '#8B5CF6' },
+  { name: '3 Étoiles', value: 22, color: '#3B82F6' },
+  { name: 'Autres', value: 16, color: '#6B7280' },
+];
 const trendingSegmentsData = [
-  { name: 'Apps Mobiles', growth: 25 },
-  { name: 'Plateformes Booking', growth: 20 },
-  { name: 'IoT', growth: 30 },
-  { name: 'IA', growth: 35 },
-  { name: 'Paiements', growth: 18 },
+  { name: 'Apps Mobiles', growth: 18.5 },
+  { name: 'Plateformes Booking', growth: 16 },
+  { name: 'IoT Smart Tourism', growth: 15.7 },
+  { name: 'IA Tourisme', growth: 27 },
+  { name: 'Paiements Digitaux', growth: 15 },
 ];
 
 // INVESTMENT - LOCAL
@@ -183,31 +203,62 @@ const attractivenessRadar = [
   { subject: 'Support Gouv.', Local: 95, Etranger: 95 },
 ];
 
-// IMPACT
-const gdpContributionData = [
-  { year: '2015', gdp: 7 },
-  { year: '2019', gdp: 8 },
-  { year: '2021', gdp: 6 },
-  { year: '2024', gdp: 8.5 },
-  { year: '2030', gdp: 12 },
+const regionalInvestmentData = [
+  { name: 'Casablanca-Settat', value: 32, type: 'MICE & Affaires', color: '#3B82F6' },
+  { name: 'Marrakech-Safi', value: 30, type: 'Culturel & Luxe', color: '#EC4899' },
+  { name: 'Rabat-Salé-Kénitra', value: 15, type: 'Institutionnel', color: '#8B5CF6' },
+  { name: 'Souss-Massa', value: 13, type: 'Balnéaire & Éco', color: '#F59E0B' },
+  { name: 'Autres Régions', value: 10, type: 'Désert & Nature', color: '#10B981' },
 ];
 
-const multiplierData = [
-  { name: 'Direct', value: 1.0 },
-  { name: 'Indirect', value: 1.8 }
+const majorProjectsData = {
+  vision2030: {
+    title: "Vision 2030 - Mondial FIFA",
+    investment: "3-4 Mds EUR",
+    target: "26M Touristes",
+    airports: "19 Modernisés",
+    desc: "Extension massive des capacités aéroportuaires et hôtelières.",
+  },
+  taghazout: {
+    title: "Taghazout Bay",
+    investment: "10 Mds MAD",
+    capacity: "11 000 Lits",
+    surface: "615 Ha",
+    partners: "Madaëf (45%), Ithmar (25%)",
+  },
+  marrakech: {
+    title: "Marrakech Smart City",
+    lighting: "60 000 Points",
+    energy: "-60% Facture",
+    tech: "5G + Fibre",
+    innovation: "Riads Intelligents",
+  }
+};
+
+// IMPACT
+const gdpContributionData = [
+  { year: '2019', gdp: 6.8 },
+  { year: '2020', gdp: 4.5 },
+  { year: '2021', gdp: 5.0 },
+  { year: '2023', gdp: 7.2 },
+  { year: '2024', gdp: 7.3 },
+];
+
+const performanceComparisonData = [
+  { name: 'Touristes (M)', '2019': 12.9, '2024': 17.4 },
+  { name: 'Recettes (Mds)', '2019': 78.7, '2024': 112 },
+  { name: 'Nuitées (M)', '2019': 25.2, '2024': 28.5 },
 ];
 
 const jobCreationData = [
-  { name: 'Direct', value: 550 },
-  { name: 'Indirect', value: 900 },
-  { name: 'Induit', value: 550 },
+  { name: 'Directs', value: 827 },
+  { name: 'Indirects', value: 1673 }, // Est. pour total ~2.5M
 ];
 
-const gainsComparisonData = [
-  { metric: 'Satisfaction', Trad: 60, Smart: 95 },
-  { metric: 'Optim. Ress.', Trad: 40, Smart: 85 },
-  { metric: 'Rev. / Touriste', Trad: 100, Smart: 120 },
-  { metric: 'Gestion Flux', Trad: 50, Smart: 80 },
+const roadmapGoalsData = [
+  { subject: 'Touristes (M)', '2024': 17.4, 'Objectif 2026': 17.5, fullMark: 20 },
+  { subject: 'Recettes (Mds)', '2024': 112, 'Objectif 2026': 120, fullMark: 150 },
+  { subject: 'Emplois (K)', '2024': 827, 'Objectif 2026': 850, fullMark: 1000 },
 ];
 
 // SOURCES LIST
@@ -216,20 +267,19 @@ const sourcesList = [
   { chart: 'Evolution Tourisme', section: "Vue d'Ensemble", source: 'ONMT & HCP', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/chiffres-cles/', type: 'Officiel' },
   { chart: 'Répartition Nationalité', section: "Vue d'Ensemble", source: 'Ministère du Tourisme', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/chiffres-cles/', type: 'Officiel' },
   { chart: 'Pénétration Internet', section: "Vue d'Ensemble", source: 'ANRT', date: '2024', link: 'https://www.anrt.ma/observatoires/observatoire-de-la-telephonie-mobile', type: 'Public' },
-  { chart: 'Smart Tourism Market', section: 'Investissement', source: 'Allied Market Research', date: '2023', link: 'https://www.alliedmarketresearch.com/smart-hospitality-market', type: 'Etude' },
-  { chart: 'Segments Porteurs', section: 'Investissement', source: 'Deloitte', date: '2024', link: 'https://www2.deloitte.com/us/en/insights/industry/travel-hospitality/airline-travel-industry-outlook.html', type: 'Consulting' },
-  { chart: 'Coûts Investissement', section: 'Investissement', source: 'Startup Morocco', date: '2024', link: 'https://www.startupmorocco.com/programs', type: 'Ecosystème' },
-  { chart: 'ROI & Payback', section: 'Investissement', source: 'Bank Al-Maghrib', date: '2024', link: 'https://www.bkam.ma/Statistiques/Indicateurs-economiques-et-monetaires', type: 'Officiel' },
-  { chart: 'Aides Disponibles', section: 'Investissement', source: 'Invest Morocco', date: '2024', link: 'https://morocconow.com/en/invest/incentives', type: 'Officiel' },
-  { chart: 'FDI Benchmarking', section: 'Investissement', source: 'World Bank', date: '2024', link: 'https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MA', type: 'Intl' },
-  { chart: 'Flux FDI', section: 'Investissement', source: 'Office des Changes', date: '2024', link: 'https://www.oc.gov.ma/fr/etudes-et-statistiques', type: 'Officiel' },
-  { chart: 'Attractivité', section: 'Investissement', source: 'ONMT & WB', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/strategies/', type: 'Hybride' },
-  { chart: 'Contribution PIB', section: 'Impact', source: 'HCP & WB', date: '2024', link: 'https://www.hcp.ma/Tourisme_r35.html', type: 'Officiel' },
-  { chart: 'Multiplicateur Éco', section: 'Impact', source: 'UNWTO', date: '2024', link: 'https://www.unwto.org/tourism-statistics/economic-contribution-tourism', type: 'Intl' },
-  { chart: 'Vision 2030', section: 'Impact', source: 'Ministère Tourisme', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/strategies/feuille-de-route-2023-2026/', type: 'Officiel' },
-  { chart: 'Création Emplois', section: 'Impact', source: 'HCP', date: '2024', link: 'https://www.hcp.ma/Enquete-Nationale-sur-l-Emploi_r137.html', type: 'Officiel' },
-  { chart: 'Gains Smart Tourism', section: 'Impact', source: 'UNWTO & ETC', date: '2024', link: 'https://etc-corporate.org/reports/tourism-trends/', type: 'Etude' },
-  { chart: 'Réduction Disparités', section: 'Impact', source: 'INDH', date: '2024', link: 'https://www.indh.ma', type: 'Officiel' },
+  { chart: 'Smart Tourism Market', section: 'Investissement', source: 'Fortune Business Insights', date: '2024', link: 'https://www.fortunebusinessinsights.com/smart-tourism-market-104810', type: 'Etude' },
+  { chart: 'TravelTech VC Funding', section: 'Investissement', source: 'Phocuswright Research', date: '2025', link: 'https://www.phocuswire.com/2025-travel-startup-funding-phocuswright-research', type: 'Etude' },
+  { chart: 'Adoption IA Hôtellerie', section: 'Investissement', source: 'HES-SO Valais', date: '2025', link: 'https://tourobs.ch/comment-lia-transforme-ou-pas-lhotellerie-europeenne/', type: 'Etude' },
+  { chart: 'Parc Hôtelier', section: 'Investissement', source: 'Observatoire du Tourisme', date: '2024', link: 'https://www.challenge.ma/investissement-touristique-2025-lannee-du-tournant-strategique-314951/', type: 'Presse' },
+  { chart: 'Coûts Initiaux', section: 'Investissement', source: 'Startup Morocco', date: '2024', link: 'https://www.archiplan.ma/post/investir-au-maroc-2025', type: 'Ecosystème' },
+  { chart: 'ROI & Payback', section: 'Investissement', source: 'Bank Al-Maghrib', date: '2024', link: 'https://onlineasset.com/investir-maroc/', type: 'Finance' },
+  { chart: 'Aides & Incitations', section: 'Investissement', source: 'Ministère du Tourisme', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/mesures-incitatives/', type: 'Officiel' },
+  { chart: 'Comparatif Régional', section: 'Investissement', source: 'UN Tourism', date: '2024', link: 'https://www.untourism.int/fr/investissements/tourisme-faire-des-affaires-investir-en-maroc', type: 'Intl' },
+  { chart: 'Attractivité', section: 'Investissement', source: 'UN Tourism', date: '2024', link: 'https://www.untourism.int/fr/investissements/tourisme-faire-des-affaires-investir-en-maroc', type: 'Intl' },
+  { chart: 'Contribution PIB', section: 'Impact', source: 'HCP', date: '2024', link: 'https://www.hcp.ma/Note-d-information-Compte-satellite-du-tourisme-de-2024-Base-2014_a4222.html', type: 'Officiel' },
+  { chart: 'Progression Vision 2030', section: 'Impact', source: 'Ministère du Tourisme', date: '2024', link: 'https://mtaess.gov.ma/fr/tourisme/feuille-de-route/', type: 'Officiel' },
+  { chart: 'Objectifs 2026', section: 'Impact', source: 'Chef du Gouvernement', date: '2024', link: 'https://www.cg.gov.ma/fr/node/11072', type: 'Officiel' },
+  { chart: 'Budget 2023-2026', section: 'Impact', source: 'Gouvernement', date: '2023', link: 'https://www.cg.gov.ma/fr/node/11072', type: 'Officiel' },
 ];
 
 
@@ -328,6 +378,151 @@ const InterpretationButton = ({ text, isDarkMode }) => {
   );
 }
 
+const MethodologyButton = ({ scenario, isDarkMode }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const methodologies = {
+    Pessimiste: {
+      cagr_revenue: '8-10%',
+      cagr_tourists: '4-5%',
+      formula: 'Revenu(n) ≈ 112 × (1.085)^(n-2024)',
+      assumptions: [
+        'Instabilité régionale persistante (géopolitique MENA)',
+        'Inflation durable impactant le pouvoir d\'achat',
+        'Retards dans les projets d\'infrastructures',
+        'Dépendance forte aux marchés traditionnels (France, Espagne)'
+      ],
+      target_2030: '180 Mds MAD, 22M touristes'
+    },
+    Realiste: {
+      cagr_revenue: '14-15%',
+      cagr_tourists: '7-8%',
+      formula: 'Revenu(n) ≈ 112 × (1.145)^(n-2024)',
+      assumptions: [
+        'Mise en œuvre réussie de la feuille de route 2023-2026',
+        'Synergies Coupe du Monde 2030 (infrastructures, notoriété)',
+        'Digitalisation progressive du secteur',
+        'Diversification modérée des marchés émetteurs'
+      ],
+      target_2030: '250 Mds MAD, 26M touristes (Vision 2030 officielle)'
+    },
+    Optimiste: {
+      cagr_revenue: '21-22%',
+      cagr_tourists: '12-13%',
+      formula: 'Revenu(n) ≈ 112 × (1.215)^(n-2024)',
+      assumptions: [
+        'Accélération massive de la transformation digitale',
+        'Positionnement comme hub aérien régional',
+        'Leadership africain en tourisme durable',
+        'Percée sur les marchés à forte valeur ajoutée (Asie, Amérique du Nord)'
+      ],
+      target_2030: '350 Mds MAD, 34M touristes'
+    }
+  };
+
+  const data = methodologies[scenario];
+
+  return (
+    <>
+      <button
+        onClick={() => setIsOpen(true)}
+        className={`flex items-center gap-1 px-2 py-0.5 rounded-full transition-all text-[10px] font-medium border ${isDarkMode ? 'bg-blue-500/20 text-blue-300 hover:bg-blue-500 hover:text-white border-blue-500/30' : 'bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white border-blue-200'}`}
+      >
+        <FileText size={10} />
+        <span>Calcul</span>
+      </button>
+
+      {isOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className={`absolute inset-0 transition-opacity ${isDarkMode ? 'bg-black/60' : 'bg-slate-900/40'} backdrop-blur-sm`}
+            onClick={() => setIsOpen(false)}
+          ></div>
+          <div className={`relative p-6 rounded-2xl shadow-2xl max-w-2xl w-full animate-in fade-in zoom-in-95 duration-200 border ${isDarkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-slate-200'}`}>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-4 right-4 text-gray-500 hover:text-current transition-colors"
+            >
+              <div className={`w-6 h-6 flex items-center justify-center rounded-full ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-slate-100 hover:bg-slate-200'}`}>×</div>
+            </button>
+
+            <h3 className={`text-lg font-bold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+              <FileText className="text-blue-400" size={20} />
+              Méthodologie de Calcul - Scénario {scenario}
+            </h3>
+
+            <div className="space-y-4">
+              {/* CAGR */}
+              <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-gray-800/50 border-gray-700/50' : 'bg-slate-50 border-slate-200'}`}>
+                <span className="flex items-center gap-2 text-violet-500 font-bold text-xs uppercase tracking-wider mb-2">
+                  <Activity size={14} /> Taux de Croissance Annuel Composé (CAGR)
+                </span>
+                <div className="grid grid-cols-2 gap-4 mt-3">
+                  <div>
+                    <div className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-slate-500'} mb-1`}>Revenus</div>
+                    <div className="text-2xl font-bold text-blue-500">{data.cagr_revenue}</div>
+                  </div>
+                  <div>
+                    <div className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-slate-500'} mb-1`}>Touristes</div>
+                    <div className="text-2xl font-bold text-purple-500">{data.cagr_tourists}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Formula */}
+              <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-blue-500/5 border-blue-500/10' : 'bg-blue-50 border-blue-100'}`}>
+                <span className="flex items-center gap-2 text-blue-500 font-bold text-xs uppercase tracking-wider mb-2">
+                  <BarChart2 size={14} /> Formule Appliquée
+                </span>
+                <code className={`block mt-2 p-3 rounded font-mono text-xs ${isDarkMode ? 'bg-gray-900 text-emerald-400' : 'bg-white text-emerald-700'} border ${isDarkMode ? 'border-gray-700' : 'border-slate-200'}`}>
+                  {data.formula}
+                </code>
+                <p className={`text-xs mt-2 ${isDarkMode ? 'text-gray-400' : 'text-slate-500'}`}>
+                  Base 2024 : 112 Mds MAD de revenus touristiques
+                </p>
+              </div>
+
+              {/* Assumptions */}
+              <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-emerald-500/5 border-emerald-500/10' : 'bg-emerald-50 border-emerald-100'}`}>
+                <span className="flex items-center gap-2 text-emerald-500 font-bold text-xs uppercase tracking-wider mb-3">
+                  <Zap size={14} /> Hypothèses Structurantes
+                </span>
+                <ul className="space-y-2">
+                  {data.assumptions.map((assumption, i) => (
+                    <li key={i} className={`flex items-start gap-2 text-xs ${isDarkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0"></div>
+                      <span>{assumption}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Target */}
+              <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-gradient-to-r from-violet-500/10 to-blue-500/10 border-violet-500/20' : 'bg-gradient-to-r from-violet-50 to-blue-50 border-violet-200'}`}>
+                <span className="flex items-center gap-2 text-violet-500 font-bold text-xs uppercase tracking-wider mb-2">
+                  <Target size={14} /> Objectif 2030
+                </span>
+                <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                  {data.target_2030}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={() => setIsOpen(false)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'}`}
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 const ChartCard = ({ title, children, source, link, date, interpretation, fullWidth = false, isDarkMode }) => (
   <div className={`${isDarkMode ? 'bg-gray-800/80 border-gray-700 shadow-[0_8px_30px_rgb(0,0,0,0.12)]' : 'bg-white border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'} backdrop-blur border p-4 rounded-xl shadow-lg flex flex-col justify-between hover:border-violet-500/30 transition-all duration-300 ${fullWidth ? 'col-span-full' : ''}`}>
     <div className="flex justify-between items-start mb-3 h-8">
@@ -345,41 +540,44 @@ const ChartCard = ({ title, children, source, link, date, interpretation, fullWi
   </div>
 );
 
-// High Definition Map adapted from previous steps
+// High Definition Map with real Morocco geography
 const HighDefMap = ({ isDarkMode }) => (
   <div className={`relative w-full h-[350px] flex items-center justify-center rounded-xl border overflow-hidden ${isDarkMode ? 'bg-gray-900/50 border-gray-800' : 'bg-blue-50/50 border-slate-200'}`}>
-    {/* List of cities legend */}
-    <div className="absolute top-4 left-4 z-10 space-y-2">
+    {/* Real Morocco Map Background */}
+    <img
+      src="/morocco-map.png"
+      alt="Carte du Maroc avec hotspots touristiques"
+      className="absolute inset-0 w-full h-full object-contain opacity-100 scale-110" // Increased scale and opacity
+    />
+
+    {/* Legend with Intensity Values - Moved to Right for better visibility */}
+    <div className="absolute top-4 right-4 z-10 space-y-2 backdrop-blur-md bg-black/40 p-4 rounded-xl border border-violet-500/30 shadow-2xl w-48">
+      <div className={`text-xs font-bold uppercase tracking-wider mb-3 ${isDarkMode ? 'text-violet-300' : 'text-violet-600'}`}>
+        Hotspots Touristiques
+      </div>
       {hotspots.map((city, idx) => (
-        <div key={idx} className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></div>
-          <span className={`text-[10px] font-medium ${isDarkMode ? 'text-gray-300' : 'text-slate-600'}`}>{city.name}</span>
+        <div key={idx} className="space-y-1">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse shadow-[0_0_8px_rgba(139,92,246,0.8)]"></div>
+              <span className={`text-[10px] font-bold ${isDarkMode ? 'text-gray-100' : 'text-slate-800'}`}>
+                {city.name}
+              </span>
+            </div>
+            <span className="text-[10px] font-bold text-violet-400">{city.intensity}/100</span>
+          </div>
+          <div className="w-full h-1.5 bg-gray-700/50 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-violet-600 via-purple-500 to-fuchsia-400 rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(167,139,250,0.5)]"
+              style={{ width: `${city.intensity}%` }}
+            ></div>
+          </div>
         </div>
       ))}
     </div>
 
-    <svg viewBox="0 0 100 100" className="h-full w-auto">
-      <path
-        d="M52,10 L55,10.5 L60,11 L65,12 L70,14 L75,15 L80,18 L82,20 L82,25 L80,30 L75,35 L70,40 L65,45 L60,55 L55,65 L50,70 L45,75 L40,80 L35,85 L30,90 L25,95 L20,98 L15,96 L10,95 L5,92 L2,90 L5,85 L8,80 L10,75 L12,70 L15,65 L15,60 L18,55 L20,50 L25,45 L30,40 L35,35 L40,30 L42,25 L45,20 L48,15 Z"
-        fill={isDarkMode ? "#1F2937" : "#E2E8F0"}
-        stroke={isDarkMode ? "#4B5563" : "#CBD5E1"}
-        strokeWidth="0.5"
-        className={`transition-colors duration-500 ${isDarkMode ? 'hover:fill-gray-800' : 'hover:fill-slate-200'}`}
-      />
-      {hotspots.map((city, idx) => (
-        <g key={idx} className="cursor-pointer group">
-          <circle cx={city.x} cy={city.y} r={city.intensity / 30} fill={isDarkMode ? "#8B5CF6" : "#7C3AED"} className="animate-pulse" opacity="0.6" />
-          <circle cx={city.x} cy={city.y} r={1.5} fill={isDarkMode ? "#FFF" : "#FFF"} stroke={isDarkMode ? "none" : "#64748B"} strokeWidth="0.2" />
-
-          {/* Always visible label on map */}
-          <text x={city.x + 3} y={city.y + 1} fontSize="3" fill={isDarkMode ? "#FFF" : "#334155"} fontWeight="bold" opacity="0.8">
-            {city.name}
-          </text>
-        </g>
-      ))}
-    </svg>
-    <div className={`absolute bottom-3 right-3 px-2 py-1 rounded text-[10px] border ${isDarkMode ? 'bg-gray-900/80 text-gray-400 border-gray-700' : 'bg-white/80 text-slate-500 border-slate-200'}`}>
-      Intensité Touristique
+    <div className={`absolute bottom-3 left-3 px-2 py-1 rounded text-[10px] border backdrop-blur-sm ${isDarkMode ? 'bg-gray-900/60 text-gray-500 border-gray-800' : 'bg-white/60 text-slate-400 border-slate-200'}`}>
+      Carte Géographique Réelle
     </div>
   </div>
 );
@@ -438,13 +636,13 @@ function OverviewTab({ isDarkMode }) {
     },
     {
       title: "Emplois Directs",
-      value: "600K",
+      value: "827K",
       icon: Briefcase,
       color: { bg: "bg-emerald-500/10", text: "text-emerald-400", bgLight: "bg-emerald-100", textLight: "text-emerald-600" },
-      link: "https://www.hcp.ma/Enquete-Nationale-sur-l-Emploi_r137.html",
+      link: "https://mtaess.gov.ma/fr/tourisme/chiffres-cles/",
       interpretation: {
-        content: "Emplois directs dans l'hébergement et la restauration.",
-        context: "Secteur refuge et tremplin pour les jeunes, avec un fort taux d'intégration.",
+        content: "Emplois directs dans le secteur touristique (hôtels, restaurants, agences).",
+        context: "827K emplois directs officiels en 2024, premier employeur national avec 2.5M d'emplois totaux (directs + indirects).",
         utility: "Argument clé pour les politiques de formation et subventions RH."
       }
     },
@@ -474,7 +672,8 @@ function OverviewTab({ isDarkMode }) {
 
       <div className="grid grid-cols-12 gap-4">
         {/* 2. Evolution Chart */}
-        <div className="col-span-12 lg:col-span-8">
+        {/* 2. Evolution Chart - Reduced width (approx 40-45%) */}
+        <div className="col-span-12 lg:col-span-5">
           <ChartCard
             title="Trajectoire Touristique 2015-2030"
             source="HCP & ONMT"
@@ -494,19 +693,71 @@ function OverviewTab({ isDarkMode }) {
                     <stop offset="5%" stopColor={theme.primary} stopOpacity={0.3} />
                     <stop offset="95%" stopColor={theme.primary} stopOpacity={0} />
                   </linearGradient>
+                  <linearGradient id="colorPrediction" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor={theme.textSecondary} stopOpacity={0.15} />
+                    <stop offset="95%" stopColor={theme.textSecondary} stopOpacity={0} />
+                  </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
                 <XAxis dataKey="year" stroke={theme.axis} tick={{ fontSize: 10 }} />
                 <YAxis stroke={theme.axis} tick={{ fontSize: 10 }} />
                 <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                <Area type="monotone" dataKey="tourists" stroke={theme.primary} fill="url(#colorTourists)" name="Touristes (Millions)" />
+
+                {/* Gray zone for predictions (2025-2030) */}
+                <Area
+                  type="monotone"
+                  dataKey={(entry) => entry.predicted ? entry.tourists : null}
+                  stroke="transparent"
+                  fill="url(#colorPrediction)"
+                  connectNulls={false}
+                />
+
+                {/* Main area - solid for actual, dashed for predictions */}
+                <Area
+                  type="monotone"
+                  dataKey="tourists"
+                  stroke={theme.primary}
+                  strokeWidth={2}
+                  strokeDasharray={(entry) => entry.predicted ? "5 5" : "0"}
+                  fill="url(#colorTourists)"
+                  name="Touristes (Millions)"
+                >
+                  <LabelList dataKey="tourists" position="top" style={{ fontSize: 10, fill: theme.text, fontWeight: 'bold' }} />
+                </Area>
+
+                {/* Vision 2030 Reference Line */}
+                <Line
+                  y={26}
+                  stroke="#10B981"
+                  strokeWidth={2}
+                  strokeDasharray="3 6"
+                  dot={false}
+                  name="Objectif Vision 2030"
+                />
               </AreaChart>
             </ResponsiveContainer>
+
+            {/* Legend for COVID-19 and Vision 2030 */}
+            <div className={`mt-3 pt-3 border-t flex flex-wrap gap-4 text-[10px] ${isDarkMode ? 'border-gray-700' : 'border-slate-200'}`}>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                <span className={isDarkMode ? 'text-gray-400' : 'text-slate-500'}>2020-2021: Impact COVID-19</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className={`w-3 h-0.5 ${isDarkMode ? 'bg-gray-500' : 'bg-slate-400'}`} style={{ borderTop: '2px dashed' }}></div>
+                <span className={isDarkMode ? 'text-gray-400' : 'text-slate-500'}>Projections 2025-2030</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-0.5 bg-emerald-500" style={{ borderTop: '2px dashed' }}></div>
+                <span className={isDarkMode ? 'text-gray-400' : 'text-slate-500'}>Objectif Vision 2030: 26M</span>
+              </div>
+            </div>
           </ChartCard>
         </div>
 
         {/* 3. Heatmap */}
-        <div className="col-span-12 lg:col-span-4">
+        {/* 3. Hotspots List - Expanded width (approx 55-60%) */}
+        <div className="col-span-12 lg:col-span-7">
           <ChartCard
             title="Hotspots Touristiques"
             source="Ministère du Tourisme"
@@ -564,8 +815,8 @@ function OverviewTab({ isDarkMode }) {
         <ChartCard
           title="Infrastructure & Connectivité"
           source="ANRT"
-          date="2024"
-          link="https://www.anrt.ma"
+          date="T3 2024"
+          link="https://www.anrt.ma/sites/default/files/2024-11/Observatoire%20ANRT%20-%20Internet%20-%20T3%202024.pdf"
           interpretation={{
             content: "Taux d'équipement numérique de la population et des territoires.",
             context: "Avec 99% de couverture 4G/5G, le Maroc est prêt pour le déploiement massif de solutions mobiles (e-booking, AR/VR en ville).",
@@ -613,85 +864,163 @@ function InvestmentTab({ isDarkMode }) {
       </div>
 
       {view === 'global' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Market Size */}
           <ChartCard
             title="Marché Mondial Smart Tourism (Mds USD)"
-            source="Allied Market Research"
-            link="https://www.alliedmarketresearch.com/smart-hospitality-market"
-            date="2023"
+            source="Fortune Business Insights • 2024"
+            link="https://www.fortunebusinessinsights.com/smart-tourism-market-104810"
+            date="2024-2032"
             interpretation={{
-              content: "Estimation de la taille du marché mondial du tourisme intelligent.",
-              context: "Un marché en hyper-croissance (x3 en 7 ans), tiré par la demande d'expériences personnalisées.",
-              utility: "Prouver aux investisseurs qu'il s'agit d'un marché profond avec un potentiel d'exportation massif."
+              content: "Croissance soutenue (CAGR 15.5%) : $0.7B (2024) ➔ $2.2B (2032).",
+              context: "Le segment 'Business' domine (70% part de marché). L'Europe reste leader, suivie de près par l'Amérique du Nord.",
+              utility: "Valider le potentiel de scalabilité des startups marocaines à l'international."
             }}
             isDarkMode={isDarkMode}
           >
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={globalMarketData}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
-                <XAxis dataKey="year" stroke={theme.axis} />
-                <YAxis stroke={theme.axis} />
+                <XAxis dataKey="year" stroke={theme.axis} style={{ fontSize: 10 }} />
+                <YAxis stroke={theme.axis} style={{ fontSize: 10 }} tickFormatter={(value) => `$${value}B`} />
                 <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                <Area type="monotone" dataKey="market" stroke="#10B981" fill="#10B981" fillOpacity={0.2} />
+                <Area type="monotone" dataKey="market" stroke="#10B981" fill="#10B981" fillOpacity={0.2} name="Taille (Mds $)" />
               </AreaChart>
             </ResponsiveContainer>
           </ChartCard>
+
+          {/* VC Funding */}
           <ChartCard
-            title="Segments Porteurs (CAGR %)"
-            source="Deloitte"
-            link="https://www2.deloitte.com/us/en/insights/industry/travel-hospitality/airline-travel-industry-outlook.html"
+            title="Global TravelTech VC Funding (Mds USD)"
+            source="Phocuswright • The AI-Native Edge • 2025"
+            link="https://www.phocuswire.com/2025-travel-startup-funding-phocuswright-research"
+            date="2023-2025"
+            interpretation={{
+              content: "Légère reprise en 2024 ($5.8B) mais risque de creux en 2025.",
+              context: "Niveaux historiquement bas (vs $16B en 2021). Le marché cherche son second souffle post-hype, malgré l'essor de l'IA (AI-Native).",
+              utility: "Un marché plus sélectif : prime à la rentabilité immédiate et à l'innovation de rupture (IA)."
+            }}
+            isDarkMode={isDarkMode}
+          >
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={vcFundingData}>
+                <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+                <XAxis dataKey="year" stroke={theme.axis} style={{ fontSize: 10 }} />
+                <YAxis yAxisId="left" stroke={theme.axis} style={{ fontSize: 10 }} tickFormatter={(value) => `$${value}B`} />
+                <YAxis yAxisId="right" orientation="right" stroke={theme.axis} style={{ fontSize: 10 }} />
+                <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                <Legend wrapperStyle={{ fontSize: '10px' }} verticalAlign="top" />
+                <Bar yAxisId="left" dataKey="funding" fill="#8B5CF6" name="Volume (Mds $)" radius={[4, 4, 0, 0]} />
+                <Line yAxisId="right" type="monotone" dataKey="deals" stroke="#F59E0B" strokeWidth={2} name="Nombre Deals" dot={{ r: 3 }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartCard>
+
+          {/* AI Adoption */}
+          <ChartCard
+            title="Adoption IA Hôtellerie 2025"
+            source="HES-SO Valais • Tourobs • 2025"
+            link="https://tourobs.ch/comment-lia-transforme-ou-pas-lhotellerie-europeenne/"
+            date="2025"
+            interpretation={{
+              content: "41% des hôtels utilisent l'IA, mais une fracture numérique persiste.",
+              context: "Source HES-SO Valais (1500 hôtels). 43% des hôteliers n'utilisent pas d'outils IA, contre 16% en phase de planification.",
+              utility: "Cibler les 16% d'indécis pour la conversion SaaS."
+            }}
+            isDarkMode={isDarkMode}
+          >
+            <ResponsiveContainer width="100%" height={250}>
+              <PieChart>
+                <Pie
+                  data={aiAdoptionData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={80}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {aiAdoptionData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.fill} />
+                  ))}
+                </Pie>
+                <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                <Legend iconSize={10} layout="horizontal" verticalAlign="bottom" align="center" wrapperStyle={{ fontSize: '10px' }} />
+              </PieChart>
+            </ResponsiveContainer>
+          </ChartCard>
+        </div>
+
+
+      )}
+
+      {view === 'local' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {/* 1. Parc Hôtelier */}
+          <ChartCard
+            title="Parc Hôtelier par Catégorie 2024"
+            source="Observatoire du Tourisme • Tendance 2024"
+            link="https://www.challenge.ma/investissement-touristique-2025-lannee-du-tournant-strategique-314951/"
             date="2024"
             interpretation={{
-              content: "Taux de croissance annuel moyen (CAGR) par verticale technologique.",
-              context: "L'IA (+35%) et l'IoT révolutionnent le secteur, bien plus vite que les plateformes de réservation classiques.",
-              utility: "Orienter les créateurs de startups vers les technologies les plus demandées et financées."
+              content: "Montée en gamme confirmée (28% Luxe, 34% 4*).",
+              context: "La stratégie nationale privilégie le haut de gamme pour maximiser les recettes. Le segment 3* reste stable.",
+              utility: "Identifier les opportunités dans le segment mid-scale ou luxury."
+            }}
+            isDarkMode={isDarkMode}
+          >
+            <ResponsiveContainer width="100%" height={250}>
+              <PieChart>
+                <Pie
+                  data={hotelCapacityData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={80}
+                  paddingAngle={2}
+                  dataKey="value"
+                >
+                  {hotelCapacityData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                <Legend wrapperStyle={{ fontSize: '10px' }} layout="vertical" align="right" verticalAlign="middle" />
+              </PieChart>
+            </ResponsiveContainer>
+          </ChartCard>
+
+          {/* 2. Coûts Initiaux */}
+          <ChartCard
+            title="Coûts Initiaux par Projet (K MAD)"
+            source="Startup Morocco"
+            link="https://www.archiplan.ma/post/investir-au-maroc-2025"
+            date="2024"
+            interpretation={{
+              content: "Fourchette de budget nécessaire pour lancer un MVP (Produit Minimum Viable).",
+              context: "Ticket d'entrée faible pour le mobile (<150K MAD), permettant l'entrepreneuriat jeune. L'IA demande plus de capital.",
+              utility: "Aider les entrepreneurs à calibrer leurs premières levées de fonds (Love Money / Business Angels)."
             }}
             isDarkMode={isDarkMode}
           >
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart layout="vertical" data={trendingSegmentsData}>
-                <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} horizontal={false} />
-                <XAxis type="number" stroke={theme.axis} />
-                <YAxis dataKey="name" type="category" width={100} stroke={theme.axis} style={{ fontSize: 11 }} />
+              <BarChart data={initialCostsData}>
+                <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+                <XAxis dataKey="name" stroke={theme.axis} style={{ fontSize: 10 }} />
+                <YAxis stroke={theme.axis} style={{ fontSize: 10 }} />
                 <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                <Bar dataKey="growth" fill="#8B5CF6" barSize={24} radius={[0, 4, 4, 0]} />
+                <Bar dataKey="min" stackId="a" fill="#3B82F6" name="Coût Min" />
+                <Bar dataKey="max" stackId="a" fill="#1E40AF" name="Coût Max" />
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
-        </div>
-      )}
 
-      {view === 'local' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-2">
-            <ChartCard
-              title="Coûts Initiaux par Projet (K MAD)"
-              source="Startup Morocco"
-              link="https://www.startupmorocco.com/programs"
-              date="2024"
-              interpretation={{
-                content: "Fourchette de budget nécessaire pour lancer un MVP (Produit Minimum Viable).",
-                context: "Ticket d'entrée faible pour le mobile (<150K MAD), permettant l'entrepreneuriat jeune. L'IA demande plus de capital.",
-                utility: "Aider les entrepreneurs à calibrer leurs premières levées de fonds (Love Money / Business Angels)."
-              }}
-              isDarkMode={isDarkMode}
-            >
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={initialCostsData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
-                  <XAxis dataKey="name" stroke={theme.axis} />
-                  <YAxis stroke={theme.axis} />
-                  <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                  <Bar dataKey="min" stackId="a" fill="#3B82F6" name="Coût Min" />
-                  <Bar dataKey="max" stackId="a" fill="#1E40AF" name="Coût Max" />
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartCard>
-          </div>
+          {/* 3. ROI */}
           <ChartCard
             title="ROI & Période Récupération"
             source="Bank Al-Maghrib"
-            link="https://www.bkam.ma/Statistiques/Indicateurs-economiques-et-monetaires"
+            link="https://onlineasset.com/investir-maroc/"
             date="2024"
             interpretation={{
               content: "Indicateurs financiers clés : Retour sur Investissement et Délai de Récupération.",
@@ -711,11 +1040,13 @@ function InvestmentTab({ isDarkMode }) {
               </div>
             </div>
           </ChartCard>
+
+          {/* 4. Aides - Full Width */}
           <div className="col-span-full">
             <ChartCard
               title="Aides & Incitations (Carte Interactive)"
-              source="Invest Morocco"
-              link="https://morocconow.com/en/invest/incentives"
+              source="Ministère du Tourisme - Mesures Incitatives"
+              link="https://mtaess.gov.ma/fr/tourisme/mesures-incitatives/"
               date="2024"
               interpretation={{
                 content: "Panorama des mécanismes de soutien public et fiscal.",
@@ -724,7 +1055,7 @@ function InvestmentTab({ isDarkMode }) {
               }}
               isDarkMode={isDarkMode}
             >
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className={`${isDarkMode ? 'bg-gray-900/40 border-gray-700 hover:bg-gray-800' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'} p-5 rounded-xl border transition-colors`}>
                   <h4 className="text-violet-400 font-bold mb-2 text-lg">INDH</h4>
                   <p className={`${isDarkMode ? 'text-gray-300' : 'text-slate-600'} text-sm leading-relaxed`}>Boost social : Financement jusqu'à <strong>500K MAD</strong> pour les projets à fort impact local.</p>
@@ -740,93 +1071,212 @@ function InvestmentTab({ isDarkMode }) {
               </div>
             </ChartCard>
           </div>
+
+          {/* 4. Regional Distribution & Major Projects */}
+          <div className="col-span-full grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            {/* Regional Pie Chart */}
+            <div className="lg:col-span-1">
+              <ChartCard
+                title="Répartition Régionale Invest. 2025"
+                source="Portail Sud Maroc"
+                link="https://portailsudmaroc.com"
+                date="2025"
+                interpretation={{
+                  content: "Concentration des investissements par pôle touristique.",
+                  context: "Casablanca (32%) et Marrakech (30%) captent l'essentiel pour le MICE et le Luxe. Agadir monte en puissance (13%).",
+                  utility: "Identifier les zones saturées vs opportunités émergentes."
+                }}
+                isDarkMode={isDarkMode}
+              >
+                <ResponsiveContainer width="100%" height={250}>
+                  <PieChart>
+                    <Pie
+                      data={regionalInvestmentData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={80}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {regionalInvestmentData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                    <Legend wrapperStyle={{ fontSize: '10px' }} layout="vertical" align="right" verticalAlign="middle" />
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartCard>
+            </div>
+
+            {/* Project Spotlights */}
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Taghazout */}
+              <div className={`p-4 rounded-xl border relative overflow-hidden group hover:shadow-lg transition-all ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-slate-200'}`}>
+                <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <Codesandbox size={80} className="text-blue-500" />
+                </div>
+                <h3 className="font-bold text-lg mb-1 flex items-center gap-2 text-blue-500"><Codesandbox size={18} /> {majorProjectsData.taghazout.title}</h3>
+                <div className="space-y-2 mt-4 text-sm relative z-10">
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Investissement</span>
+                    <span className="font-bold">{majorProjectsData.taghazout.investment}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Capacité</span>
+                    <span className="font-bold">{majorProjectsData.taghazout.capacity}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Surface</span>
+                    <span className="font-bold">{majorProjectsData.taghazout.surface}</span>
+                  </div>
+                  <div className="pt-1">
+                    <span className="text-xs text-gray-500 block mb-0.5">Partenaires Clés</span>
+                    <span className="font-mono text-xs bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">{majorProjectsData.taghazout.partners}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Marrakech Smart City */}
+              <div className={`p-4 rounded-xl border relative overflow-hidden group hover:shadow-lg transition-all ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-slate-200'}`}>
+                <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <Zap size={80} className="text-yellow-500" />
+                </div>
+                <h3 className="font-bold text-lg mb-1 flex items-center gap-2 text-yellow-500"><Zap size={18} /> {majorProjectsData.marrakech.title}</h3>
+                <div className="space-y-2 mt-4 text-sm relative z-10">
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Éclairage</span>
+                    <span className="font-bold">{majorProjectsData.marrakech.lighting}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Économie Énergie</span>
+                    <span className="font-bold text-green-500">{majorProjectsData.marrakech.energy}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-dashed border-gray-600/30 pb-1">
+                    <span className="text-gray-500">Connectivité</span>
+                    <span className="font-bold">{majorProjectsData.marrakech.tech}</span>
+                  </div>
+                  <div className="pt-1">
+                    <span className="text-xs text-gray-500 block mb-0.5">Innovation</span>
+                    <span className="font-mono text-xs bg-yellow-500/10 text-yellow-600 px-1.5 py-0.5 rounded">{majorProjectsData.marrakech.innovation}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Vision 2030 Card (Full Width in Grid) */}
+              <div className={`col-span-1 md:col-span-2 p-4 rounded-xl border relative overflow-hidden group bg-gradient-to-br ${isDarkMode ? 'from-violet-900/40 to-fuchsia-900/40 border-violet-500/30' : 'from-violet-50 to-fuchsia-50 border-violet-200'}`}>
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <Globe size={100} className="text-violet-500" />
+                </div>
+                <div className="flex flex-col md:flex-row gap-4 items-center relative z-10">
+                  <div className="flex-1">
+                    <h3 className="font-bold text-xl mb-1 flex items-center gap-2 text-violet-500"><Globe size={20} /> {majorProjectsData.vision2030.title}</h3>
+                    <p className={`text-sm mb-3 ${isDarkMode ? 'text-gray-400' : 'text-slate-600'}`}>{majorProjectsData.vision2030.desc}</p>
+                    <div className="flex gap-2">
+                      <span className="px-2 py-1 bg-violet-500/20 text-violet-400 rounded text-xs font-bold">{majorProjectsData.vision2030.investment}</span>
+                      <span className="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded text-xs font-bold">{majorProjectsData.vision2030.target}</span>
+                    </div>
+                  </div>
+                  <div className={`hidden md:block w-px h-16 ${isDarkMode ? 'bg-violet-500/30' : 'bg-violet-200'}`}></div>
+                  <div className="text-center md:text-right">
+                    <span className="block text-3xl font-bold text-fuchsia-500">{majorProjectsData.vision2030.airports}</span>
+                    <span className="text-xs uppercase tracking-wider text-gray-500">Aéroports Modernisés</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      )}
+      )
+      }
 
-      {view === 'foreign' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ChartCard
-            title="Comparatif Régional (Doing Business)"
-            source="World Bank"
-            link="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MA"
-            date="2024"
-            interpretation={{
-              content: "Positionnement compétitif du Maroc vs concurrents régionaux (Doing Business).",
-              context: "Le Maroc se distingue par la qualité de ses infrastructures et sa stabilité politique, un atout clé face à l'instabilité ailleurs.",
-              utility: "Convaincre les QG internationaux d'établir leur hub régional à Casablanca."
-            }}
-            isDarkMode={isDarkMode}
-          >
-            <ResponsiveContainer width="100%" height={300}>
-              <RadarChart outerRadius="70%" data={countryComparisonData}>
-                <PolarGrid stroke={theme.grid} />
-                <PolarAngleAxis dataKey="subject" tick={{ fill: theme.axis, fontSize: 10 }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} />
-                <Radar name="Maroc" dataKey="Maroc" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.4} />
-                <Radar name="Tunisie" dataKey="Tunisie" stroke="#F59E0B" fillOpacity={0} />
-                <Radar name="Turquie" dataKey="Turquie" stroke="#10B981" fillOpacity={0} />
-                <Legend wrapperStyle={{ color: theme.textSecondary }} />
-                <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-              </RadarChart>
-            </ResponsiveContainer>
-          </ChartCard>
-
-          <ChartCard
-            title="Attractivité: Local vs Étranger"
-            source="ONMT"
-            link="https://mtaess.gov.ma/fr/tourisme/strategies/"
-            date="2024"
-            interpretation={{
-              content: "Perception des facteurs clés de succès par type d'investisseur.",
-              context: "Les étrangers cherchent la scalabilité (marché export), les locaux cherchent la sécurité et l'accès au marché public.",
-              utility: "Adapter le pitch de vente (Equity Story) selon l'origine du fonds visé."
-            }}
-            isDarkMode={isDarkMode}
-          >
-            <ResponsiveContainer width="100%" height={300}>
-              <RadarChart outerRadius="70%" data={attractivenessRadar}>
-                <PolarGrid stroke={theme.grid} />
-                <PolarAngleAxis dataKey="subject" tick={{ fill: theme.axis, fontSize: 10 }} />
-                <PolarRadiusAxis />
-                <Radar name="Inv. Local" dataKey="Local" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.3} />
-                <Radar name="Inv. Étranger" dataKey="Etranger" stroke="#EC4899" fill="#EC4899" fillOpacity={0.3} />
-                <Legend wrapperStyle={{ color: theme.textSecondary }} />
-                <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-              </RadarChart>
-            </ResponsiveContainer>
-          </ChartCard>
-
-          <div className="col-span-full">
+      {
+        view === 'foreign' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <ChartCard
-              title="Origine des FDI (2018-2024)"
-              source="Office des Changes"
-              link="https://www.oc.gov.ma/fr/etudes-et-statistiques"
+              title="Comparatif Régional (Doing Business)"
+              source="UN Tourism • Investir au Maroc"
+              link="https://www.untourism.int/fr/investissements/tourisme-faire-des-affaires-investir-en-maroc"
               date="2024"
               interpretation={{
-                content: "Origine géographique des flux d'investissements directs étrangers (IDE).",
-                context: "La France reste le partenaire historique, mais une montée en puissance des capitaux du Golfe (Emirats, Qatar) est stratégique.",
-                utility: "Cibler les roadshows de levée de fonds vers les nouvelles zones de capitaux."
+                content: "Positionnement compétitif du Maroc vs concurrents régionaux (Doing Business).",
+                context: "Le Maroc se distingue par la qualité de ses infrastructures et sa stabilité politique, un atout clé face à l'instabilité ailleurs.",
+                utility: "Convaincre les QG internationaux d'établir leur hub régional à Casablanca."
               }}
               isDarkMode={isDarkMode}
             >
               <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={fdiData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
-                  <XAxis dataKey="year" stroke={theme.axis} />
-                  <YAxis stroke={theme.axis} />
-                  <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                <RadarChart outerRadius="70%" data={countryComparisonData}>
+                  <PolarGrid stroke={theme.grid} />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: theme.axis, fontSize: 10 }} />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} />
+                  <Radar name="Maroc" dataKey="Maroc" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.4} />
+                  <Radar name="Tunisie" dataKey="Tunisie" stroke="#F59E0B" fillOpacity={0} />
+                  <Radar name="Turquie" dataKey="Turquie" stroke="#10B981" fillOpacity={0} />
                   <Legend wrapperStyle={{ color: theme.textSecondary }} />
-                  <Bar dataKey="France" stackId="a" fill="#3B82F6" />
-                  <Bar dataKey="Espagne" stackId="a" fill="#EF4444" />
-                  <Bar dataKey="Emirats" stackId="a" fill="#10B981" />
-                  <Bar dataKey="Qatar" stackId="a" fill="#8B5CF6" />
-                </BarChart>
+                  <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                </RadarChart>
               </ResponsiveContainer>
             </ChartCard>
+
+            <ChartCard
+              title="Attractivité: Local vs Étranger"
+              source="UN Tourism • Investir au Maroc"
+              link="https://www.untourism.int/fr/investissements/tourisme-faire-des-affaires-investir-en-maroc"
+              date="2024"
+              interpretation={{
+                content: "Perception des facteurs clés de succès par type d'investisseur.",
+                context: "Les étrangers cherchent la scalabilité (marché export), les locaux cherchent la sécurité et l'accès au marché public.",
+                utility: "Adapter le pitch de vente (Equity Story) selon l'origine du fonds visé."
+              }}
+              isDarkMode={isDarkMode}
+            >
+              <ResponsiveContainer width="100%" height={300}>
+                <RadarChart outerRadius="70%" data={attractivenessRadar}>
+                  <PolarGrid stroke={theme.grid} />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: theme.axis, fontSize: 10 }} />
+                  <PolarRadiusAxis />
+                  <Radar name="Inv. Local" dataKey="Local" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.3} />
+                  <Radar name="Inv. Étranger" dataKey="Etranger" stroke="#EC4899" fill="#EC4899" fillOpacity={0.3} />
+                  <Legend wrapperStyle={{ color: theme.textSecondary }} />
+                  <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </ChartCard>
+
+            <div className="col-span-full">
+              <ChartCard
+                title="Origine des FDI (2018-2024)"
+                source="Office des Changes"
+                link="https://www.oc.gov.ma/fr/etudes-et-statistiques"
+                date="2024"
+                interpretation={{
+                  content: "Origine géographique des flux d'investissements directs étrangers (IDE).",
+                  context: "La France reste le partenaire historique, mais une montée en puissance des capitaux du Golfe (Emirats, Qatar) est stratégique.",
+                  utility: "Cibler les roadshows de levée de fonds vers les nouvelles zones de capitaux."
+                }}
+                isDarkMode={isDarkMode}
+              >
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={fdiData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+                    <XAxis dataKey="year" stroke={theme.axis} />
+                    <YAxis stroke={theme.axis} />
+                    <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+                    <Legend wrapperStyle={{ color: theme.textSecondary }} />
+                    <Bar dataKey="France" stackId="a" fill="#3B82F6" />
+                    <Bar dataKey="Espagne" stackId="a" fill="#EF4444" />
+                    <Bar dataKey="Emirats" stackId="a" fill="#10B981" />
+                    <Bar dataKey="Qatar" stackId="a" fill="#8B5CF6" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </ChartCard>
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 }
 
@@ -840,13 +1290,13 @@ function ImpactTab({ isDarkMode }) {
         <div className="col-span-2">
           <ChartCard
             title="Contribution au PIB (%)"
-            source="HCP & Banque Mondiale"
-            link="https://www.hcp.ma/Tourisme_r35.html"
+            source="HCP"
+            link="https://www.hcp.ma/Note-d-information-Compte-satellite-du-tourisme-de-2024-Base-2014_a4222.html"
             date="2024"
             interpretation={{
               content: "Poids direct du tourisme dans la richesse nationale créée.",
-              context: "Secteur stratégique visant 12% du PIB en 2030, devenant une véritable locomotive économique résiliente.",
-              utility: "Justifier l'importance des politiques publiques sectorielles et des incitations fiscales."
+              context: "Stabilisation autour de 7.3% en 2024, marquant une reprise complète post-pandémie.",
+              utility: "Indicateur macro-économique clé pour le PLF (Projet de Loi de Finances)."
             }}
             isDarkMode={isDarkMode}
           >
@@ -854,38 +1304,37 @@ function ImpactTab({ isDarkMode }) {
               <AreaChart data={gdpContributionData}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
                 <XAxis dataKey="year" stroke={theme.axis} />
-                <YAxis stroke={theme.axis} domain={[0, 15]} />
+                <YAxis stroke={theme.axis} domain={[0, 10]} />
                 <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                <Area type="step" dataKey="gdp" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.2} />
+                <Area type="monotone" dataKey="gdp" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.2} />
               </AreaChart>
             </ResponsiveContainer>
           </ChartCard>
         </div>
 
-        {/* 2. Multiplier Effect */}
+        {/* 2. Performance Comparison */}
         <div className="col-span-2">
           <ChartCard
-            title="Effet Multiplicateur (1 MAD Investi)"
-            source="UNWTO"
-            link="https://www.unwto.org/tourism-statistics/economic-contribution-tourism"
+            title="Performance: 2024 vs 2019 (Ref)"
+            source="Ministère du Tourisme"
+            link="https://mtaess.gov.ma/fr/tourisme/chiffres-cles/"
             date="2024"
             interpretation={{
-              content: "Impact d'1 Dirham dépensé dans le tourisme sur le reste de l'économie.",
-              context: "Fort maillage avec l'artisanat, l'agriculture et le transport. L'effet d'entraînement est l'un des plus élevés.",
-              utility: "Démontrer l'impact social et le ruissellement économique au-delà du simple secteur touristique."
+              content: "Comparaison des indicateurs clés avec l'année de référence pré-COVID.",
+              context: "Dépassement significatif des niveaux 2019 (+35% arrivées), validant la résilience du secteur.",
+              utility: "Confirmer le changement d'échelle du secteur touristique marocain."
             }}
             isDarkMode={isDarkMode}
           >
             <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={multiplierData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} horizontal={false} />
-                <XAxis type="number" stroke={theme.axis} hide />
-                <YAxis dataKey="name" type="category" stroke={theme.axis} width={60} />
+              <BarChart data={performanceComparisonData}>
+                <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+                <XAxis dataKey="name" stroke={theme.axis} style={{ fontSize: 10 }} />
+                <YAxis stroke={theme.axis} />
                 <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-                <Bar dataKey="value" fill="#10B981" barSize={30} label={{ position: 'right', fill: isDarkMode ? '#fff' : theme.text }} radius={[0, 4, 4, 0]}>
-                  <Cell fill="#6366F1" />
-                  <Cell fill="#8B5CF6" />
-                </Bar>
+                <Legend wrapperStyle={{ fontSize: '10px' }} />
+                <Bar dataKey="2019" fill={theme.textSecondary} name="2019 (Ref)" />
+                <Bar dataKey="2024" fill="#10B981" name="2024 (Record)" />
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
@@ -896,28 +1345,26 @@ function ImpactTab({ isDarkMode }) {
         {/* 3. Vision 2030 */}
         <ChartCard
           title="Progression Vision 2030"
-          source="Ministère Tourisme"
-          link="https://mtaess.gov.ma/fr/tourisme/strategies/feuille-de-route-2023-2026/"
+          source="Ministère du Tourisme - Feuille de Route"
+          link="https://mtaess.gov.ma/fr/tourisme/feuille-de-route/"
           date="2024"
           interpretation={{
-            content: "État d'avancement des objectifs stratégiques nationaux.",
-            context: "Feuille de route ambitieuse à mi-parcours, avec une dynamique excellente sur l'emploi et les revenus.",
-            utility: "Monitorer la performance globale de la stratégie pays et ajuster le cap si nécessaire."
+            content: "Avancement vers les objectifs stratégiques de la Vision 2030.",
+            context: "Avec 17.4M de touristes, le Maroc est à 67% de son objectif décennal (26M), en avance sur le planning.",
+            utility: "Maintenir la mobilisation des acteurs publics et privés."
           }}
           isDarkMode={isDarkMode}
         >
           <div className="space-y-6 mt-6 px-2">
             <div>
-              <div className={`flex justify-between text-sm ${isDarkMode ? 'text-gray-300' : 'text-slate-600'} mb-1`}><span>26M Touristes</span> <span className="text-blue-400 font-bold">50%</span></div>
-              <div className={`w-full ${isDarkMode ? 'bg-gray-700' : 'bg-slate-200'} rounded-full h-3`}><div className="bg-blue-500 h-3 rounded-full relative" style={{ width: '50%' }}></div></div>
+              <div className={`flex justify-between text-sm ${isDarkMode ? 'text-gray-300' : 'text-slate-600'} mb-1`}><span>Objectif: 26M Touristes</span> <span className="text-blue-400 font-bold">67%</span></div>
+              <div className={`w-full ${isDarkMode ? 'bg-gray-700' : 'bg-slate-200'} rounded-full h-3`}><div className="bg-blue-500 h-3 rounded-full relative" style={{ width: '67%' }}></div></div>
+              <div className="text-[10px] text-right mt-1 text-gray-500">Réalisé: 17.4M</div>
             </div>
             <div>
-              <div className={`flex justify-between text-sm ${isDarkMode ? 'text-gray-300' : 'text-slate-600'} mb-1`}><span>200 Mds MAD</span> <span className="text-green-400 font-bold">47%</span></div>
-              <div className={`w-full ${isDarkMode ? 'bg-gray-700' : 'bg-slate-200'} rounded-full h-3`}><div className="bg-green-500 h-3 rounded-full" style={{ width: '47%' }}></div></div>
-            </div>
-            <div>
-              <div className={`flex justify-between text-sm ${isDarkMode ? 'text-gray-300' : 'text-slate-600'} mb-1`}><span>800K Emplois</span> <span className="text-purple-400 font-bold">69%</span></div>
-              <div className={`w-full ${isDarkMode ? 'bg-gray-700' : 'bg-slate-200'} rounded-full h-3`}><div className="bg-purple-500 h-3 rounded-full" style={{ width: '69%' }}></div></div>
+              <div className={`flex justify-between text-sm ${isDarkMode ? 'text-gray-300' : 'text-slate-600'} mb-1`}><span>Capacité: 350K Lits</span> <span className="text-purple-400 font-bold">82%</span></div>
+              <div className={`w-full ${isDarkMode ? 'bg-gray-700' : 'bg-slate-200'} rounded-full h-3`}><div className="bg-purple-500 h-3 rounded-full" style={{ width: '82%' }}></div></div>
+              <div className="text-[10px] text-right mt-1 text-gray-500">Actuel: ~290K</div>
             </div>
           </div>
         </ChartCard>
@@ -925,13 +1372,13 @@ function ImpactTab({ isDarkMode }) {
         {/* 4. Jobs Stacked */}
         <ChartCard
           title="Création d'Emplois (K)"
-          source="HCP & ONMT"
-          link="https://www.hcp.ma/Enquete-Nationale-sur-l-Emploi_r137.html"
+          source="HCP & Ministère"
+          link="https://mtaess.gov.ma/fr/tourisme/chiffres-cles/"
           date="2024"
           interpretation={{
-            content: "Volume d'emplois générés (Directs, Indirects, Induits).",
-            context: "Premier employeur national et fort levier d'inclusion sociale, notamment pour les jeunes et les régions.",
-            utility: "Mesurer l'impact socio-économique réel et défendre le secteur lors des arbitrages budgétaires."
+            content: "Volume d'emplois générés (Directs et Indirects).",
+            context: "827K emplois directs recensés en 2024. Le secteur fait vivre environ 2.5 millions de familles au total.",
+            utility: "Impact social majeur et premier employeur de la jeunesse."
           }}
           isDarkMode={isDarkMode}
         >
@@ -941,31 +1388,33 @@ function ImpactTab({ isDarkMode }) {
               <XAxis dataKey="name" stroke={theme.axis} />
               <YAxis stroke={theme.axis} />
               <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-              <Bar dataKey="value" fill="#EC4899" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="#EC4899" radius={[4, 4, 0, 0]}>
+                <LabelList dataKey="value" position="top" style={{ fontSize: 10, fill: theme.text, fontWeight: 'bold' }} formatter={(value) => `${value}K`} />
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
 
-        {/* 6. Comparison Gains */}
+        {/* 6. Roadmap Goals */}
         <ChartCard
-          title="Gains: Trad. vs Smart"
-          source="UNWTO & ETC"
-          link="https://etc-corporate.org/reports/tourism-trends/"
+          title="Objectifs Feuille de Route 2026"
+          source="Chef du Gouvernement - Convention 2023-2026"
+          link="https://www.cg.gov.ma/fr/node/11072"
           date="2024"
           interpretation={{
-            content: "Comparaison des KPIs de performance : Tourisme Traditionnel vs Smart.",
-            context: "Le digital ne fait pas qu'optimiser, il transforme l'expérience client (+35 points de satisfaction) et la rentabilité.",
-            utility: "Prouver la valeur ajoutée opérationnelle (ROI) de la transition numérique aux hôteliers sceptiques."
+            content: "État des lieux par rapport aux objectifs court-terme (2026).",
+            context: "L'objectif d'arrivées est quasi-atteint (17.4M vs 17.5M). L'effort doit se porter sur la recette moyenne et l'emploi.",
+            utility: "Focus opérationnel pour les deux prochaines années."
           }}
           isDarkMode={isDarkMode}
         >
           <ResponsiveContainer width="100%" height={250}>
-            <RadarChart outerRadius="65%" data={gainsComparisonData}>
+            <RadarChart outerRadius="65%" data={roadmapGoalsData}>
               <PolarGrid stroke={theme.grid} />
-              <PolarAngleAxis dataKey="metric" tick={{ fill: theme.axis, fontSize: 10 }} />
-              <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} />
-              <Radar name="Traditionnel" dataKey="Trad" stroke={theme.textSecondary} fill={theme.textSecondary} fillOpacity={0.1} />
-              <Radar name="Smart Tourism" dataKey="Smart" stroke="#10B981" fill="#10B981" fillOpacity={0.4} />
+              <PolarAngleAxis dataKey="subject" tick={{ fill: theme.axis, fontSize: 10 }} />
+              <PolarRadiusAxis angle={30} domain={[0, 'auto']} tick={false} />
+              <Radar name="Réalisé 2024" dataKey="2024" stroke="#10B981" fill="#10B981" fillOpacity={0.4} />
+              <Radar name="Objectif 2026" dataKey="Objectif 2026" stroke={theme.textSecondary} fill={theme.textSecondary} fillOpacity={0.1} />
               <Legend wrapperStyle={{ fontSize: '10px', color: theme.textSecondary }} />
               <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
             </RadarChart>
@@ -973,32 +1422,27 @@ function ImpactTab({ isDarkMode }) {
         </ChartCard>
       </div>
 
-      {/* 5. Regional Dev */}
+      {/* 5. Budget */}
       <div className="col-span-full">
         <ChartCard
-          title="Réduction des Disparités Régionales (Inégalités Urbain/Rural)"
-          source="INDH"
-          link="https://www.indh.ma"
-          date="2024"
+          title="Budget Stratégique 2023-2026"
+          source="Gouvernement du Maroc"
+          link="https://www.cg.gov.ma/fr/node/11072"
+          date="2023-2026"
           interpretation={{
-            content: "Évolution des écarts de revenus entre pôles urbains et ruraux.",
-            context: "Le tourisme rural digitalisé (Airbnb, Expériences) est un puissant vecteur de développement territorial.",
-            utility: "Valider l'impact positif des investissements touristiques sur la cohésion sociale et territoriale."
+            content: "Enveloppe budgétaire dédiée à la nouvelle feuille de route.",
+            context: "6.1 Milliards DH investis massivement dans la promotion, l'aérien et l'offre, pour sécuriser la croissance.",
+            utility: "Garantie de l'engagement de l'État aux côtés des investisseurs privés."
           }}
           isDarkMode={isDarkMode}
         >
           <div className={`h-32 flex items-center justify-center space-x-16 rounded-xl ${isDarkMode ? 'bg-gray-900/30' : 'bg-slate-100'}`}>
             <div className="text-center group">
-              <span className="block text-4xl font-bold text-red-500 mb-2 group-hover:scale-110 transition-transform">35%</span>
-              <div className="text-xs uppercase tracking-widest text-gray-500">Écart en 2015</div>
-            </div>
-            <div className={`h-16 w-px ${isDarkMode ? 'bg-gray-700' : 'bg-slate-300'}`}></div>
-            <div className="text-center group">
               <div className="flex items-center gap-2 justify-center">
-                <span className="block text-4xl font-bold text-emerald-500 mb-2 group-hover:scale-110 transition-transform">18%</span>
-                <TrendingUp className="text-emerald-500 mb-2" />
+                <span className="block text-5xl font-bold text-violet-500 mb-2 group-hover:scale-110 transition-transform">6.1</span>
+                <span className="text-xl font-bold text-violet-400 self-end mb-4">MMDH</span>
               </div>
-              <div className="text-xs uppercase tracking-widest text-gray-500">Écart en 2024</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500">Investissement Public</div>
             </div>
           </div>
         </ChartCard>
@@ -1094,9 +1538,9 @@ const countriesData = [
     gdp_share: '7.5%',
     spend_per_tourist: '800$',
     hotel_invest: '2.5 Mds',
-    safety_index: '85/100',
+    safety_index: '82/100',
     color: '#8B5CF6',
-    scores: { 'Stabilité': 85, 'Infra': 80, 'Fiscalité': 75, 'Talent': 70, 'Potentiel': 90, 'Sécurité': 85 },
+    scores: { 'Stabilité': 85, 'Infra': 70, 'Fiscalité': 75, 'Talent': 60, 'Potentiel': 95, 'Sécurité': 82 },
     kpis: { Tourists: 17.4, Growth: 12, Revenue: 11.2, TaxRate: 20 },
   },
   {
@@ -1110,7 +1554,7 @@ const countriesData = [
     hotel_invest: '0.8 Mds',
     safety_index: '60/100',
     color: '#F59E0B',
-    scores: { 'Stabilité': 50, 'Infra': 65, 'Fiscalité': 80, 'Talent': 75, 'Potentiel': 60, 'Sécurité': 60 },
+    scores: { 'Stabilité': 55, 'Infra': 60, 'Fiscalité': 80, 'Talent': 65, 'Potentiel': 65, 'Sécurité': 60 },
     kpis: { Tourists: 9.4, Growth: 5, Revenue: 4.5, TaxRate: 15 },
   },
   {
@@ -1124,7 +1568,7 @@ const countriesData = [
     hotel_invest: '5.0 Mds',
     safety_index: '65/100',
     color: '#10B981',
-    scores: { 'Stabilité': 55, 'Infra': 85, 'Fiscalité': 65, 'Talent': 80, 'Potentiel': 85, 'Sécurité': 65 },
+    scores: { 'Stabilité': 55, 'Infra': 85, 'Fiscalité': 80, 'Talent': 75, 'Potentiel': 85, 'Sécurité': 65 },
     kpis: { Tourists: 50.5, Growth: 8, Revenue: 40.0, TaxRate: 23 },
   },
   {
@@ -1138,7 +1582,7 @@ const countriesData = [
     hotel_invest: '3.0 Mds',
     safety_index: '50/100',
     color: '#EF4444',
-    scores: { 'Stabilité': 45, 'Infra': 60, 'Fiscalité': 70, 'Talent': 65, 'Potentiel': 80, 'Sécurité': 50 },
+    scores: { 'Stabilité': 45, 'Infra': 65, 'Fiscalité': 85, 'Talent': 65, 'Potentiel': 90, 'Sécurité': 50 },
     kpis: { Tourists: 14.9, Growth: 25, Revenue: 13.0, TaxRate: 22.5 },
   },
   {
@@ -1152,7 +1596,7 @@ const countriesData = [
     hotel_invest: '10.0 Mds',
     safety_index: '95/100',
     color: '#3B82F6',
-    scores: { 'Stabilité': 90, 'Infra': 95, 'Fiscalité': 50, 'Talent': 90, 'Potentiel': 40, 'Sécurité': 95 },
+    scores: { 'Stabilité': 95, 'Infra': 95, 'Fiscalité': 50, 'Talent': 90, 'Potentiel': 40, 'Sécurité': 95 },
     kpis: { Tourists: 85.0, Growth: 2, Revenue: 92.0, TaxRate: 25 },
   }
 ];
@@ -1222,13 +1666,13 @@ function ComparatorTab({ isDarkMode }) {
         {/* Radar */}
         <ChartCard
           title="Analyse Qualitative 360°"
-          source="Doing Business & WEF"
+          source="WEF TTDI 2024"
           date="2024"
-          link="https://www.weforum.org/reports"
+          link="https://www.weforum.org/publications/travel-tourism-development-index-2024/"
           interpretation={{
-            content: "Comparaison des fondamentaux structurels (0-100).",
-            context: "Le Maroc offre le meilleur compromis Stabilité/Coût de la région MENA.",
-            utility: "Visualiser instantanément le positionnement compétitif."
+            content: "Comparaison des piliers compétitifs (Score WEF normalisé 0-100).",
+            context: "Dans l'Index WEF 2024, le Maroc (Rang 82) se distingue par sa Sécurité (5.75/7) et sa politique Priorité Tourisme, devançant ses concurrents régionaux sur la stabilité.",
+            utility: "Visualiser les écarts structurels réels pour cibler les réformes prioritaires (Talents, Digital)."
           }}
           isDarkMode={isDarkMode}
         >
@@ -1437,32 +1881,40 @@ function SimulatorTab({ isDarkMode }) {
       </div>
 
       {/* Chart */}
-      <ChartCard
-        title={`Projection Comparée - Scénario ${selectedScenario}`}
-        source="MTAESS - Modèle Prédictif"
-        link="https://mtaess.gov.ma"
-        date="2024-2030"
-        interpretation={{
-          content: "Trajectoire des revenus touristiques selon les hypothèses retenues.",
-          context: selectedScenario === 'Optimiste' ? "Suppose une accélération de la digitalisation et une stabilité géopolitique parfaite." :
-            selectedScenario === 'Pessimiste' ? "Prend en compte d'éventuels chocs externes (crises sanitaires, inflation durable)." : "Scénario central de la feuille de route gouvernementale.",
-          utility: "Stress-tuster le business plan des investisseurs face à la volatilité du marché."
-        }}
-        isDarkMode={isDarkMode}
-      >
-        <ResponsiveContainer width="100%" height={350}>
-          <ComposedChart data={currentScenario.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
-            <XAxis dataKey="year" stroke={theme.axis} />
-            <YAxis yAxisId="left" stroke={theme.axis} />
-            <YAxis yAxisId="right" orientation="right" stroke={theme.axis} />
-            <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
-            <Legend wrapperStyle={{ color: theme.textSecondary }} />
-            <Bar yAxisId="left" dataKey="revenu" fill={currentScenario.color} name="Revenus (Mds DH)" barSize={40} radius={[4, 4, 0, 0]} fillOpacity={0.8} />
-            <Line yAxisId="right" type="monotone" dataKey="touristes" stroke="#9CA3AF" name="Touristes (Millions)" strokeWidth={3} dot={{ r: 4 }} />
-          </ComposedChart>
-        </ResponsiveContainer>
-      </ChartCard>
+      <div className={`${isDarkMode ? 'bg-gray-800/80 border-gray-700 shadow-[0_8px_30px_rgb(0,0,0,0.12)]' : 'bg-white border-slate-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'} backdrop-blur border p-4 rounded-xl shadow-lg flex flex-col justify-between hover:border-violet-500/30 transition-all duration-300`}>
+        <div className="flex justify-between items-start mb-3">
+          <div className="flex items-center gap-2">
+            <h3 className={`font-bold text-sm ${isDarkMode ? 'text-gray-100' : 'text-slate-800'}`}>
+              Projection Comparée - Scénario {selectedScenario}
+            </h3>
+            <MethodologyButton scenario={selectedScenario} isDarkMode={isDarkMode} />
+            <InterpretationButton
+              text={{
+                content: "Trajectoire des revenus touristiques selon les hypothèses retenues.",
+                context: selectedScenario === 'Optimiste' ? "Suppose une accélération de la digitalisation et une stabilité géopolitique parfaite." :
+                  selectedScenario === 'Pessimiste' ? "Prend en compte d'éventuels chocs externes (crises sanitaires, inflation durable)." : "Scénario central de la feuille de route gouvernementale.",
+                utility: "Stress-tester le business plan des investisseurs face à la volatilité du marché."
+              }}
+              isDarkMode={isDarkMode}
+            />
+          </div>
+        </div>
+        <div className="flex-grow w-full">
+          <ResponsiveContainer width="100%" height={350}>
+            <ComposedChart data={currentScenario.data}>
+              <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} vertical={false} />
+              <XAxis dataKey="year" stroke={theme.axis} />
+              <YAxis yAxisId="left" stroke={theme.axis} />
+              <YAxis yAxisId="right" orientation="right" stroke={theme.axis} />
+              <Tooltip contentStyle={{ backgroundColor: theme.tooltip.bg, borderColor: theme.tooltip.border, color: theme.tooltip.color }} />
+              <Legend wrapperStyle={{ color: theme.textSecondary }} />
+              <Bar yAxisId="left" dataKey="revenu" fill={currentScenario.color} name="Revenus (Mds DH)" barSize={40} radius={[4, 4, 0, 0]} fillOpacity={0.8} />
+              <Line yAxisId="right" type="monotone" dataKey="touristes" stroke="#9CA3AF" name="Touristes (Millions)" strokeWidth={3} dot={{ r: 4 }} />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
+        <SourceLink source="MTAESS - Modèle Prédictif" link="https://mtaess.gov.ma" date="2024-2030" isDarkMode={isDarkMode} />
+      </div>
 
       {/* Risks & Opps Text */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
